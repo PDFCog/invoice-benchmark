@@ -87,6 +87,8 @@ were held back, then fixed against, so **none of the three is a clean test any m
 | First fix, live 20 December | 1.00 | 0.71 | 0.81 |
 | Self-correcting reads, untouched | 1.00 | 0.98 | 0.87 |
 
+Re-run through the public API on 22 December 2026 (seeds are the generators' defaults: `generate.py --count 60 --seed 1`, `generate_holdout.py`, `generate_holdout2.py`, then `adapters/pdfcog_api.py` and `score.py`): line item F1 1.00 on the tuning set, 0.98 on held-out 1 and 1.00 on held-out 2. The invoice date was wrong on 4 of the 60 tuning invoices.
+
 ### Can a passed totals check be trusted?
 
 Fresh seeds each time, from `fuzz/gen.py` (written by our QA, not tuned on). These counts are **local-engine runs** (our engine run directly, not through the API) and are being re-run through the public API; reproduce a row with `python3 fuzz/run_api.py 30000 33200 2`, then `fuzz/score.py` and `fuzz/errpass.py` (about 3,200 API requests):
@@ -97,7 +99,9 @@ Fresh seeds each time, from `fuzz/gen.py` (written by our QA, not tuned on). The
 | Generator 1, fresh seeds (30000-33199) | 2 of 1,459 (0.14%) | 0 of 915 |
 | Generator 1, newer seeds (50000-52399) | 1 of 1,143 (0.09%) | 0 of 653 |
 
-So the check is not perfect: 4 of 3,216 clean invoices (across all three rows) (about 1 in 870) got `true` with a wrong value.
+A 60-seed sample (30000-30059) through the public API on 22 December 2026: 15 carried a deliberate error and none of those passed.
+
+So the check is not perfect: 3 of 2,602 clean invoices in these two rows (about 1 in 870) got `true` with a wrong value.
 About 64% of clean documents pass; the rest come back false or null for a person to look at.
 
 ### What we have not tested
