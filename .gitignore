@@ -1,0 +1,5 @@
+data/
+holdout*/
+scans/
+__pycache__/
+results/pdfcog*/

@@ -1,0 +1,100 @@
+# Misses, local engine, main 395de1a (text-layer PDFs; scans need the API)
+
+- b2b/FX/EN16931_1_Teilrechnung.pdf (de-zugferd), passed=False: subtotal got 180.76 want 177.49; tax got 7.91 want 20.16; lineCount got 6 want 4
+- b2b/FX/EN16931_2_Teilrechnung.pdf (de-zugferd), passed=False: lineCount got 3 want 1
+- b2b/FX/EN16931_AbweichenderZahlungsempf.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- b2b/FX/EN16931_Betriebskostenabrechnung.pdf (de-zugferd), passed=False: lineCount got 3 want 1
+- b2b/FX/EN16931_Einfach.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- b2b/FX/EN16931_Einfach_DueDate.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- b2b/FX/EN16931_Einfach_negativePaymentDue.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- b2b/FX/EN16931_Elektron.pdf (de-zugferd), passed=False: invoiceNumber got None want 181301674; lineCount got 4 want 2
+- b2b/FX/EN16931_ElektronischeAdresse.pdf (de-zugferd), passed=False: invoiceNumber got None want 9314110911/00/M/00/N; lineCount got 9 want 6
+- b2b/FX/EN16931_Gutschrift.pdf (de-zugferd), passed=False: invoiceNumber got None want 471102; lineCount got 5 want 2
+- b2b/FX/EN16931_Haftpflichtversicherung_Versicherungssteuer.pdf (de-zugferd), passed=False: invoiceNumber got None want 01.234.567.8-2018-1; tax got 50.0 want 0.0; lineCount got 5 want 2
+- b2b/FX/EN16931_Innergemeinschaftliche_Lieferungen.pdf (de-zugferd), passed=False: invoiceNumber got None want 47110818; tax got 2000.0 want 0.0; lineCount got 8 want 2
+- b2b/FX/EN16931_Kraftfahrversicherung_Bruttopreise.pdf (de-zugferd), passed=False: invoiceNumber got None want 00.123.456.7-2018-1; currency got None want EUR; tax got 220.0 want 0.0; lineCount got 7 want 2
+- b2b/FX/EN16931_Miete.pdf (de-zugferd), passed=False: invoiceNumber got None want 9314110911/00/M/00/N; lineCount got 9 want 6
+- b2b/FX/EN16931_OEPNV.pdf (de-zugferd), passed=False: lineCount got 2 want 1
+- b2b/FX/EN16931_Physiotherapeut.pdf (de-zugferd), passed=False: tax got 380.0 want 0.0
+- b2b/FX/EN16931_Rabatte.pdf (de-zugferd), passed=False: subtotal got 202.7 want 193.77; tax got 9.06 want 21.3; lineCount got 12 want 4
+- b2b/FX/EN16931_RechnungsUebertragung.pdf (de-zugferd), passed=False: lineCount got 9 want 6
+- b2b/FX/EN16931_Rechnungskorrektur.pdf (de-zugferd), passed=False: invoiceNumber got None want RK21012345; subtotal got -7.9 want -7.67; tax got -0.92 want -1.12; lineCount got 5 want 2
+- b2b/FX/EN16931_SEPA_Prenotification.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- b2b/FX/EN16931_Sachversicherung_berechneter_Steuersatz.pdf (de-zugferd), passed=False: invoiceNumber got None want 00.123.456.7-2018-1; tax got 1163.4 want 0.0; lineCount got 10 want 1
+- b2b/FX/XRECHNUNG_Betriebskostenabrechnung.pdf (de-zugferd), passed=False: lineCount got 3 want 1
+- b2b/FX/XRECHNUNG_Einfach.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- b2b/FX/XRECHNUNG_Elektron.pdf (de-zugferd), passed=False: invoiceNumber got None want 181301674; lineCount got 4 want 2
+- mustangproject/library/src/test/resources/EN16931_1_Teilrechnung.pdf (eu-einvoice), passed=False: subtotal got 180.76 want 177.49; tax got 7.91 want 20.16
+- mustangproject/library/src/test/resources/EXTENDED_Fremdwaehrung_wdis_fx-pdfa4.pdf (eu-einvoice), passed=False: currency got None want GBP; subtotal got 850.0 want 858.75; tax got 19163.16 want 163.16; lineCount got 3 want 1
+- mustangproject/library/src/test/resources/MustangBeispiel20221026.pdf (eu-einvoice), passed=False: invoiceNumber got None want RE1001; invoiceDate got None want 2022-10-26; total got None want 963.11; subtotal got None want 809.34; tax got 152.83 want 153.77; lineCount got 7 want 2
+- mustangproject/library/src/test/resources/ZF252_Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want 471102; tax got 198.0 want 37.62
+- mustangproject/library/src/test/resources/ZF252_Beispiele/0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung_fx.pdf (eu-einvoice), passed=False: tax got 198.0 want 37.62
+- mustangproject/library/src/test/resources/ZF252_Beispiele/1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf (eu-einvoice), passed=None: invoiceNumber got None want TX-471102
+- mustangproject/library/src/test/resources/ZF252_Beispiele/2. BASIC/B02_Rechnungskorrektur/B02_01_Rechnungskorrektur_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want RK21012345; subtotal got -7.9 want -7.67; tax got -0.92 want -1.12
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E01_1_Teilrechnung/E01_01_1_Teilrechnung_fx.pdf (eu-einvoice), passed=False: subtotal got 180.7 want 177.43; tax got 7.91 want 20.15
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E04_Betriebskostenabrechnung_NEU/E04_01_Betriebskostenabrechnung_NEU_fx.pdf (eu-einvoice), passed=False: total got 12709.26 want 18310.63; lineCount got 1 want 27
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E10_Gutschrift/E10_01_Gutschrift_fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 471102
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E11_Haftpflichtversicherung_Versicherungssteuer/E11_01_Haftpflichtversicherung_Versicherungssteuer_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want 01.234.567.8-2026-1; tax got 107.72 want 0.0; lineCount got 4 want 2
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E12_Innergemeinschaftliche_Lieferungen/E12_01_Innergemeinschaftliche_Lieferungen_fx.pdf (eu-einvoice), passed=False: tax got 2000.0 want 0.0; lineCount got 3 want 2
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E14_Kraftfahrversicherung/E14_01_Kraftfahrversicherung_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want 00.123.456.7-2026-1; currency got None want EUR; tax got 220.0 want 0.0; lineCount got 3 want 2
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E18_Physiotherapeut/E18_01_Physiotherapeut_fx.pdf (eu-einvoice), passed=False: tax got 380.0 want 0.0
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E19_Rabatte/E19_01_Rabatte_fx.pdf (eu-einvoice), passed=False: subtotal got 202.7 want 193.77; tax got 9.06 want 21.3
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E20_Rechnungskorrektur/E20_01_Rechnungskorrektur_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want RK21012345; subtotal got -7.9 want -7.67; tax got -0.92 want -1.12
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E23_Sachversicherung_berechneter_Steuersatz/E23_01_Sachversicherung_berechneter_Steuersatz_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want 00.123.456.7-2018-1; tax got 1163.4 want 0.0; lineCount got 3 want 1
+- mustangproject/library/src/test/resources/ZF252_Beispiele/3. EN16931/E25_steuerbefreite_Auslandslieferung/E25_01_steuerbefreite_Auslandslieferung_fx.pdf (eu-einvoice), passed=False: tax got 465.0 want 0.0
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_01_600700800900_Dauermietrechnung_unbefristet__fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 600700800900
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_03_7600700800900_Dauermietrechnung_KorrekturRE__fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 7600700800900
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X02_SubInvoiceLines_Buero_Material_Bsp3/X02_01_SubInvoiceLines_Buero_Material_Bsp3___fx.pdf (eu-einvoice), passed=False: subtotal got 1000.0 want 1405.0; tax got 19266.95 want 266.95
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X03_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr/X03_01_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want 210111 mit LV; invoiceDate got None want 2026-05-30
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_01_einfach_Bau__1_Abschlagsrechnung_fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 210111
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_02_einfach_Bau__2_Abschlagsrechnung_fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 210112
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_03_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 210113
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X07_Fremdwaehrung/X07_01_Fremdwaehrung_fx.pdf (eu-einvoice), passed=False: currency got None want GBP; subtotal got 850.0 want 858.75; tax got 19163.16 want 163.16; lineCount got 3 want 1
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X11_Kostenrechnung/X11_01_Kostenrechnung_fx.pdf (eu-einvoice), passed=False: subtotal got 410.1 want 403.55; lineCount got 7 want 5
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X14_Rechnungskorrektur/X14_01_Rechnungskorrektur_fx.pdf (eu-einvoice), passed=False: invoiceNumber got None want RK21012345; subtotal got -7.9 want -7.67; tax got -0.92 want -1.12
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X15_steuerfreie_Innergemeinschaftliche_Lieferung/X15_01_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf (eu-einvoice), passed=False: tax got 824.88 want 0.0
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X16_Stornogutschrift_zur_Rechnung/X16_01_Stornogutschrift_zu_RE_fx.pdf (eu-einvoice), passed=None: invoiceNumber got None want GU987654321
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X17_SubInvoiceLines_Hardware_Bsp2/X17_01_SubInvoiceLines_Hardware_Bsp2_fx.pdf (eu-einvoice), passed=False: subtotal got 1050.0 want 1500.0; tax got 19285.0 want 285.0
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X19_Warenrechnung/X19_01_Warenrechnung_fx.pdf (eu-einvoice), passed=False: subtotal got 457.2 want 448.99; tax got 61.07 want 70.0
+- mustangproject/library/src/test/resources/ZF252_Beispiele/4. EXTENDED/X20_SubInvoiceLines_Buero_Material_Bsp3__/X20_01_SubInvoiceLines_Buero_Material_Bsp3___fx.pdf (eu-einvoice), passed=False: subtotal got 1000.0 want 1405.0; tax got 19266.95 want 266.95
+- mustangproject/library/src/test/resources/ZF252_Beispiele/5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/attachments/Betriebskostenabrechnung.pdf (eu-einvoice): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- mustangproject/library/src/test/resources/ZF252_Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf (eu-einvoice), passed=True: invoiceNumber got None want 181301674
+- mustangproject/library/src/test/resources/ZF252_Beispiele/5. XRECHNUNG/XRECHNUNG_Elektron/attachments/ElektronRapport.pdf (eu-einvoice): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- mustangproject/library/src/test/resources/ZF252_Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/attachments/Hotelrechnung-Immo.pdf (eu-einvoice): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- mustangproject/library/src/test/resources/ZF252_Beispiele/5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/attachments/Taxi-Nue-und-Berlin.pdf (eu-einvoice): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- mustangproject/library/src/test/resources/ZTESTZUGFERD_1_INVDSS_012015738820PDF-1.pdf (eu-einvoice), passed=None: invoiceDate got None want 2024-11-01; currency got None want EUR; total got None want 447.88; tax got 376.37 want 71.51; lineCount got 0 want 1
+- mustangproject/validator/src/test/resources/103767-Invoice-2026-03-24-1.pdf (eu-einvoice), passed=False: invoiceNumber got None want 103767; invoiceDate got None want 2026-02-17
+- mustangproject/validator/src/test/resources/Facture_F20180027.pdf (eu-einvoice), passed=False: subtotal got None want 100.0; tax got None want 10.0; lineCount got 6 want 3
+- mustangproject/validator/src/test/resources/validAvoir_FR_type380_BASICWL.pdf (eu-einvoice), passed=False: tax got None want -14.99
+- mustangproject/validator/src/test/resources/validV2PDF.pdf (eu-einvoice), passed=None: invoiceNumber got None want RE-20171118/506; invoiceDate got None want 2017-11-18; lineCount got 0 want 3
+- mustangproject/validator/src/test/resources/validXRechnung.pdf (eu-einvoice), passed=None: invoiceNumber got RE-20200620/508 want RE-20190610/507; invoiceDate got None want 2019-06-10; total got None want 571.04
+- mustangproject/validator/src/test/resources/zugferd_2p1_EXTENDED_PDFA-3A.pdf (eu-einvoice), passed=False: subtotal got 457.2 want 448.99; tax got 100.0 want 70.0; lineCount got 16 want 6
+- zugferd/tests/assets/pdf_fx_extended_1.pdf (de-zugferd), passed=False: subtotal got None want 100.0; tax got None want 10.0; lineCount got 6 want 3
+- zugferd/tests/assets/pdf_fx_minimum_1.pdf (de-zugferd), passed=None: subtotal got None want 100.0; tax got None want 10.0
+- zugferd/tests/assets/pdf_zf_en16931_2.pdf (de-zugferd), passed=None: invoiceNumber got None want 181301674
+- zugferd/tests/assets/pdf_zf_en16931_3.pdf (de-zugferd), passed=False: subtotal got 202.7 want 193.77; tax got 10.0 want 21.3; lineCount got 9 want 4
+- zugferd/tests/assets/pdf_zf_extended_1.pdf (de-zugferd), passed=False: subtotal got 410.1 want 403.55; tax got 52.0 want 76.67; lineCount got 7 want 5
+- zugferd/tests/assets/pdf_zf_xrechnung_1.pdf (de-zugferd), passed=False: lineCount got 5 want 2
+- pdfbin/static/receipt-scanned-noisy-300dpi.pdf (us-synthetic): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- invoice-ocr-sample/sample_files/sample-invoice.pdf (us-synthetic): ERROR Execute called on non-indirect object (inline image?) <PDFStream(None): raw=0, {}>
+Execute
+- invoice-assistant/samples/invoices/inv03.pdf (in-gst-and-mixed), passed=True: currency got None want INR
+- invoice-assistant/samples/invoices/inv04.pdf (in-gst-and-mixed), passed=False: lineCount got 29 want 28
+- invoice-assistant/samples/invoices/inv05.pdf (in-gst-and-mixed): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- invoice-assistant/samples/invoices/inv08.pdf (in-gst-and-mixed), passed=True: currency got None want INR
+- invoice-assistant/samples/invoices/inv12.pdf (in-gst-and-mixed), passed=None: total got None want 23576.4; tax got None want 3596.4
+- invoice-assistant/samples/invoices/inv16.pdf (in-gst-and-mixed), passed=False: currency got None want INR; subtotal got None want 7000.0; lineCount got 3 want 2
+- invoice-assistant/samples/invoices/inv17.pdf (in-gst-and-mixed), passed=False: currency got None want INR; subtotal got None want 9800.0; tax got 588.0 want 1176.0; lineCount got 4 want 3
+- shopify-invoice-test-pack/fixtures/03-arabic/invoice.pdf (gulf-us-ca): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- shopify-invoice-test-pack/fixtures/04-bilingual/invoice.pdf (gulf-us-ca): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- shopify-invoice-test-pack/fixtures/06-saudi-sar/invoice.pdf (gulf-us-ca): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- shopify-invoice-test-pack/fixtures/14-poor-scan/invoice.pdf (gulf-us-ca): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- shopify-invoice-test-pack/fixtures/15-multicolumn/invoice.pdf (gulf-us-ca): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- demo-ai-ocr-invoice/samples/inv-02-mixed-8-10.pdf (jp-invoice), passed=False: tax got 1320 want 1520
+- nl-ocr-extraction-contracts-document-ai/OcrExtractionContracts/data/documents/ap-1005.pdf (us-ap): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- nl-ocr-extraction-contracts-document-ai/OcrExtractionContracts/data/documents/ap-1006.pdf (us-ap): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- nl-ocr-extraction-contracts-document-ai/OcrExtractionContracts/data/documents/ap-1007.pdf (us-ap): ERROR {"error": "ocr_failed", "message": "This scan could not be read by OCR. Run ocr first, the
+- corpus/ZUGFeRDv2/correct/FNFE-factur-x-examples/Avoir_FR_type381_BASIC.pdf (fr-facturx), passed=None: total got -233.47 want 233.47; subtotal got -218.48 want 218.48; tax got -14.99 want 14.99
+- invoicesuite/tests/assets/03_zugferdpdfdocumentreader_2.pdf (fr-facturx), passed=False: subtotal got None want 100.0; tax got None want 10.0; lineCount got 6 want 3
+- e-invoicing-test-fixtures/samples/pdf-outputs/factur-x-1.09.pdf (fr-peppol), passed=None: invoiceNumber got None want DEMO-V3-001; total got 1300.0 want 1656.25; tax got 1300.0 want 331.25; lineCount got 5 want 2
+- invoice-examples/examples/fr/valid.pdf (fr-facturx), passed=None: invoiceNumber got None want F2026-0042; currency got None want EUR; total got None want 1230.0; subtotal got None want 1025.0; tax got None want 205.0; lineCount got 7 want 2
