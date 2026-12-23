@@ -1,10 +1,37 @@
+<div align="center">
+
+<img src="https://pdfcog.com/logo-512.png" width="88" alt="PDFCog logo">
+
 # PDFCog invoice benchmark
+
+**Test any invoice reader. See exactly how PDFCog's does, misses included.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Invoices](https://img.shields.io/badge/published%20invoices-286-informational)](real/manifest.json)
+[![Wrong-value passes](https://img.shields.io/badge/wrong--value%20passes-0%20of%20131-success)](#286-published-invoices)
+[![Results page](https://img.shields.io/badge/results-pdfcog.com%2Fbenchmark-black)](https://pdfcog.com/benchmark/)
+
+[Quick start](#quick-start) · [Results](#our-results-for-pdfcogs-built-in-invoice-template) · [What we have not tested](#what-we-have-not-tested) · [Licences](#data-and-licences)
+
+</div>
+
+---
 
 Tools and data to test an invoice reader, and the results we publish for PDFCog's. Everything here runs
 against the **hosted** [PDFCog API](https://pdfcog.com/invoice-parser-api/) or any other system you
 write an adapter for. It does not contain PDFCog's reading engine.
 
-Results page: <https://pdfcog.com/benchmark/>. Numbers in this README are the same ones as on that page.
+> [!NOTE]
+> Every number in this README comes with the command that reproduces it. Results page:
+> <https://pdfcog.com/benchmark/>.
+
+```mermaid
+flowchart LR
+    G["generate.py<br/>seeded invoices + truth"] --> A["adapters/<br/>your system or PDFCog API"]
+    R["real/manifest.json<br/>286 published invoices by URL"] --> A
+    F["fuzz/gen.py<br/>deliberate errors"] --> A
+    A --> S["score.py<br/>fields, line items, wrong passes"]
+```
 
 ## What is in here
 
@@ -47,8 +74,9 @@ python3 fuzz/score.py /tmp/pdfcog-fuzz/results.jsonl
 python3 fuzz/errpass.py /tmp/pdfcog-fuzz/results.jsonl
 ```
 
-Rules for published results: fixed seeds, commit raw outputs, state each system's version and date,
-check each vendor's terms before publishing its numbers, and show where it loses.
+> [!TIP]
+> Rules for published results: fixed seeds, commit raw outputs, state each system's version and date,
+> check each vendor's terms before publishing its numbers, and show where it loses.
 
 ## Our results for PDFCog's built-in `invoice` template
 
@@ -87,7 +115,7 @@ were held back, then fixed against, so **none of the three is a clean test any m
 | First fix, live 20 December | 1.00 | 0.71 | 0.81 |
 | Self-correcting reads, untouched | 1.00 | 0.98 | 0.87 |
 
-Re-run through the public API on 22 December 2026 (seeds are the generators' defaults: `generate.py --count 60 --seed 1`, `generate_holdout.py`, `generate_holdout2.py`, then `adapters/pdfcog_api.py` and `score.py`): line item F1 1.00 on the tuning set, 0.98 on held-out 1 and 1.00 on held-out 2. The invoice date was wrong on 4 of the 60 tuning invoices.
+Re-run through the public API on 22 December 2026 (seeds are the generators' defaults: `generate.py --count 60 --seed 1`, `generate_holdout.py`, `generate_holdout2.py`, then `adapters/pdfcog_api.py` and `score.py`): line item F1 1.00 on the tuning set, 0.98 on held-out 1 and 1.00 on held-out 2. The invoice date was wrong on 4 of the 60 tuning invoices (the generator prints day-first and month-first dates at random, and the engine has to guess the order).
 
 ### Can a passed totals check be trusted?
 
@@ -101,7 +129,9 @@ Fresh seeds each time, from `fuzz/gen.py` (written by our QA, not tuned on). The
 
 A 60-seed sample (30000-30059) through the public API on 22 December 2026: 15 carried a deliberate error and none of those passed.
 
-So the check is not perfect: 3 of 2,602 clean invoices in these two rows (about 1 in 870) got `true` with a wrong value.
+> [!WARNING]
+> The check is not perfect: 3 of 2,602 clean invoices in these two rows (about 1 in 870) got `true` with a wrong value. Spot-check a sample.
+
 About 64% of clean documents pass; the rest come back false or null for a person to look at.
 
 ### What we have not tested
