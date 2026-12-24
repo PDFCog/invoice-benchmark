@@ -4,14 +4,14 @@
 
 # PDFCog invoice benchmark
 
-**Test any invoice reader. See exactly how PDFCog's does, misses included.**
+**An open test for invoice readers. Run it on yours. See exactly how ours does, misses included.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Invoices](https://img.shields.io/badge/published%20invoices-286-informational)](real/manifest.json)
 [![Wrong-value passes](https://img.shields.io/badge/wrong--value%20passes-0%20of%20131-success)](#286-published-invoices)
 [![Results page](https://img.shields.io/badge/results-pdfcog.com%2Fbenchmark-black)](https://pdfcog.com/benchmark/)
 
-[Quick start](#quick-start) · [Results](#our-results-for-pdfcogs-built-in-invoice-template) · [What we have not tested](#what-we-have-not-tested) · [Licences](#data-and-licences)
+[Quick start](#quick-start) · [Test your own reader](#test-your-own-reader) · [Results](#our-results-for-pdfcogs-built-in-invoice-template) · [What we have not tested](#what-we-have-not-tested) · [Licences](#data-and-licences)
 
 </div>
 
@@ -47,17 +47,79 @@ flowchart LR
 
 ## Quick start
 
+No key and no account. Generate 60 invoices with known answers, read them with the simple baseline reader,
+and score the result:
+
 ```bash
-pip install -r requirements.txt            # generators and adapters (scanify also needs pdftoppm)
-export PDFCOG_API_KEY=pdfcog_live_...       # free key: https://pdfcog.com/signup/
+git clone https://github.com/PDFCog/invoice-benchmark && cd invoice-benchmark
+pip install -r requirements.txt
 
 python3 generate.py --out data --count 60 --seed 1
+python3 adapters/rules_baseline.py --pdfs data --out results/baseline
+python3 score.py --truth data --pred results/baseline --name rules-baseline
+```
+
+```json
+{
+ "invoices": 60,
+ "missing_predictions": 0,
+ "header_accuracy": {
+  "vendor": 1.0,
+  "invoice_number": 1.0,
+  "invoice_date": 0.933,
+  "currency": 1.0,
+  "subtotal": 1.0,
+  "tax": 1.0,
+  "total": 1.0
+ },
+ "line_items": { "precision": 1.0, "recall": 1.0, "f1": 1.0 },
+ "consistent_rate": 1.0,
+ "system": "rules-baseline"
+}
+```
+
+The baseline was written for exactly these layouts, so it does well here and is only a starting point.
+The four wrong dates are real: the generator prints day-first and month-first dates at random.
+
+Now the same invoices through the hosted PDFCog API (a free key: <https://pdfcog.com/signup/>):
+
+```bash
+export PDFCOG_API_KEY=pdfcog_live_...
 python3 adapters/pdfcog_api.py --pdfs data --out results/pdfcog
 python3 score.py --truth data --pred results/pdfcog --name pdfcog
 ```
 
 `score.py` needs no key, so anyone can re-score published outputs. Each API call is one request on
 your PDFCog plan; check the plan's limits before you run thousands.
+
+## Test your own reader
+
+An adapter is a script that writes one `<id>.json` per invoice into a folder. Use the field names of the
+truth files; extra keys are ignored and missing keys count as wrong.
+
+```json
+{
+ "vendor": "Orchard Lane Foods",
+ "invoice_number": "E1276",
+ "invoice_date": "2026-07-01",
+ "currency": "EUR",
+ "subtotal": 11117.36,
+ "tax": 0.0,
+ "total": 11117.36,
+ "line_items": [
+  { "description": "Cloud hosting", "quantity": 19, "unit_price": 339.74, "amount": 6455.06 }
+ ]
+}
+```
+
+Copy [`adapters/rules_baseline.py`](adapters/rules_baseline.py) (under a hundred lines), replace the reading
+part with a call to your system, and run `score.py` on its output. Header fields are scored by exact match
+after normalising; line items by precision, recall and F1; and `consistent_rate` counts invoices whose
+predicted numbers add up, so a reader cannot score well by guessing.
+
+## More test sets
+
+Both of these call the PDFCog API and need `PDFCOG_API_KEY`.
 
 Published invoices (downloaded by URL, sha256 checked):
 
@@ -145,6 +207,18 @@ About 64% of clean documents pass; the rest come back false or null for a person
 The synthetic-set numbers (line item F1 and the fuzz table) are local-engine runs, not API runs; the
 generators are deterministic, so you can regenerate the same files from the same seeds and check the API.
 Open an issue if your run differs.
+
+## Related
+
+- [**invoice-kit**](https://github.com/PDFCog/invoice-kit): our open-source TypeScript library for Factur-X, ZUGFeRD and XRechnung.
+- [**agent-toolkit**](https://github.com/PDFCog/agent-toolkit): MCP configuration, skills and the Python client for PDFCog.
+- The invoice reader that is tested here: <https://pdfcog.com/invoice-parser-api/>
+
+## Contributing
+
+Found an invoice the reader gets wrong, or a number here you cannot reproduce? Please open an issue. Adapters
+for other readers and new layout families for the generators are welcome too. See
+[CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for security reports.
 
 ## Data and licences
 
