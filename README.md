@@ -210,6 +210,7 @@ Open an issue if your run differs.
 
 ## Related
 
+- [**invoice-kit**](https://github.com/PDFCog/invoice-kit): our open-source TypeScript library for Factur-X, ZUGFeRD and XRechnung.
 - [**agent-toolkit**](https://github.com/PDFCog/agent-toolkit): MCP configuration, skills and the Python client for PDFCog.
 - The invoice reader that is tested here: <https://pdfcog.com/invoice-parser-api/>
 
