@@ -131,9 +131,10 @@ python3 real/run.py --category fr-facturx       # one group
 Fuzzing the totals check (seeds are `[a, b)`):
 
 ```bash
+export RES=results/fuzz.jsonl                  # where the raw answers are written
 python3 fuzz/run_api.py 30000 30100 2
-python3 fuzz/score.py /tmp/pdfcog-fuzz/results.jsonl
-python3 fuzz/errpass.py /tmp/pdfcog-fuzz/results.jsonl
+python3 fuzz/score.py "$RES"
+python3 fuzz/errpass.py "$RES"
 ```
 
 > [!TIP]
@@ -181,7 +182,7 @@ Re-run through the public API on 22 December 2026 (seeds are the generators' def
 
 ### Can a passed totals check be trusted?
 
-Fresh seeds each time, from `fuzz/gen.py` (written by our QA, not tuned on). These counts are **local-engine runs** (our engine run directly, not through the API) and are being re-run through the public API; reproduce a row with `python3 fuzz/run_api.py 30000 33200 2`, then `fuzz/score.py` and `fuzz/errpass.py` (about 3,200 API requests):
+Fresh seeds each time, from `fuzz/gen.py` (written by our QA, not tuned on). These counts are **local-engine runs** (our engine run directly, not through the API) and are being re-run through the public API; reproduce a row with `python3 fuzz/run_api.py 30000 33200 2`, then `fuzz/score.py` and `fuzz/errpass.py` as shown above (about 3,200 API requests). Each "of" count is the number of documents that passed:
 
 | Set | Clean documents passed with a wrong value | Deliberate errors that still passed |
 |---|---|---|
@@ -192,7 +193,7 @@ Fresh seeds each time, from `fuzz/gen.py` (written by our QA, not tuned on). The
 A 60-seed sample (30000-30059) through the public API on 22 December 2026: 15 carried a deliberate error and none of those passed.
 
 > [!WARNING]
-> The check is not perfect: 3 of 2,602 clean invoices in these two rows (about 1 in 870) got `true` with a wrong value. Spot-check a sample.
+> The check is not perfect: of the 2,602 clean invoices that passed in these two rows, 3 (about 1 in 870) had a wrong value. Spot-check a sample.
 
 About 64% of clean documents pass; the rest come back false or null for a person to look at.
 

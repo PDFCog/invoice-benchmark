@@ -3,3 +3,6 @@ holdout*/
 scans/
 __pycache__/
 results/pdfcog*/
+results/baseline*/
+results/fuzz*.jsonl
+.venv/
